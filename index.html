@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="48thhBqFc7e0D6ZpDK0AdQLMPpB3gGY7UNEE5aiCx1Y" />
+    <meta name="description" content="Official portfolio of DUSHIME ALAIN Bruce, a talented web developer and tech problem solver. Explore my projects & Hire me for a website, I'm Available">
+    <meta name="keywords" content="DUSHIME ALAIN Bruce, web developer, portfolio, HTML, CSS, JavaScript, Rwanda developer">
+    <meta name="author" content="DUSHIME ALAIN Bruce">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUSHIME ALAIN Bruce | Brucedev.com</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --white: #ffffff;
+            --black: #1e293b;
+            --gray: #64748b;
+            --light-bg: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            cursor: none;
+        }
+        
+        /* Custom cursor */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.2s ease;
+        }
+        
+        .cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.4s ease;
+        }
+        
+        /* Glass morphism effect */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .scrolled {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+        
+        .navbar-nav .nav-link {
+            color: var(--white);
+            font-weight: 500;
+            margin: 0 12px;
+            padding: 5px 0;
+            position: relative;
+            font-size: 0.95rem;
+        }
+        
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--white);
+            transition: width 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            top: -150px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            bottom: -100px;
+            left: -50px;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .profile-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+        
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+            animation: morph 8s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .change-photo-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 3;
+        }
+        
+        .profile-container:hover .change-photo-btn {
+            opacity: 1;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 18px;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 18px;
+            font-weight: 700;
+            animation: slideUp 1s ease-out;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 35px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideUp 1.2s ease-out;
+        }
+        
+        /* Buttons */
+        .btn {
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            border: none;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline-primary {
+            background-color: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: var(--white);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--white);
+            transform: translateY(-3px);
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 18px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+        
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .about-text {
+            margin-bottom: 35px;
+        }
+        
+        .about-text p {
+            margin-bottom: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.05rem;
+        }
+        
+        .stat-item {
+            padding: 25px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            margin-bottom: 18px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--white);
+        }
+        
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        /* Projects Section */
+        .project-card {
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            text-align: left;
+            height: 100%;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .project-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+        
+        .project-info {
+            padding: 25px;
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--white);
+            font-weight: 600;
+        }
+        
+        .project-description {
+            margin-bottom: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+        
+        .tech-tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .project-link {
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .project-link:hover {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Skills Section */
+        .skill-category {
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            text-align: left;
+            height: 100%;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .skill-category h3 {
+            margin-bottom: 22px;
+            color: var(--white);
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .skill-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .skill-name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .skill-level {
+            height: 6px;
+            flex-grow: 1;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            margin-left: 12px;
+            overflow: hidden;
+        }
+        
+        .skill-level-bar {
+            height: 100%;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .contact-info {
+            width: 48%;
+            text-align: left;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h3 {
+            margin-bottom: 5px;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .contact-details p {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        
+        .support-options {
+            width: 48%;
+            text-align: left;
+        }
+        
+        .support-card {
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            margin-bottom: 22px;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .support-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            color: inherit;
+        }
+        
+        .support-card h3 {
+            margin-bottom: 12px;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .support-card p {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--white);
+            padding: 60px 0 25px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--white);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 18px;
+            font-size: 1.1rem;
+            color: var(--white);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .footer-column a:hover {
+            color: var(--white);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+        }
+        
+        /* Floating shapes animation */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: floatAround 15s infinite linear;
+        }
+        
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-duration: 20s;
+        }
+        
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            left: 80%;
+            animation-duration: 25s;
+        }
+        
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 20%;
+            animation-duration: 18s;
+        }
+        
+        .shape:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            left: 70%;
+            animation-duration: 22s;
+        }
+        
+        .shape:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            top: 70%;
+            left: 60%;
+            animation-duration: 17s;
+        }
+        
+        /* Mouse trail effect */
+        .trail {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            pointer-events: none;
+            z-index: 9997;
+            transition: opacity 0.3s ease;
+        }
+        
+        /* Parallax elements */
+        .parallax-element {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, -15px); }
+            100% { transform: translate(0, 0px); }
+        }
+        
+        @keyframes floatAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(100px, 100px) rotate(90deg);
+            }
+            50% {
+                transform: translate(200px, 0) rotate(180deg);
+            }
+            75% {
+                transform: translate(100px, -100px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+        
+        @keyframes morph {
+            0% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            }
+            50% {
+                border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+            }
+            100% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 40px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Modal for changing photo */
+        .modal-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .modal-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .modal-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-close {
+            filter: invert(1);
+        }
+        
+        /* Admin login modal */
+        .admin-login {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1001;
+        }
+        
+        .admin-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .admin-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: scale(1.1);
+            animation: none;
+        }
+        
+        /* Social Icons */
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icons a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px) scale(1.1);
+        }
+        
+        /* Project edit buttons */
+        .project-edit-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 3;
+        }
+        
+        .project-card:hover .project-edit-btn {
+            opacity: 1;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .contact-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .contact-info, .support-options {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .navbar-nav .nav-link {
+                margin: 0 8px;
+                font-size: 0.9rem;
+            }
+            
+            /* Hide custom cursor on mobile */
+            .cursor, .cursor-follower, .trail {
+                display: none;
+            }
+            
+            body {
+                cursor: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Floating shapes animation -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- Parallax elements -->
+    <div class="parallax-element" style="top: 10%; left: 5%; width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 10px;"></div>
+    <div class="parallax-element" style="top: 70%; right: 10%; width: 80px; height: 80px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
+    <div class="parallax-element" style="top: 40%; left: 80%; width: 30px; height: 30px; background: rgba(255,255,255,0.1); border-radius: 5px;"></div>
+
+    <!-- Admin login button -->
+    <div class="admin-login">
+        <button class="admin-btn" data-bs-toggle="modal" data-bs-target="#adminLoginModal">
+            <i class="fas fa-user-lock"></i>
+        </button>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header id="header" class="glass">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#" id="brandLogo">Bruce<span>Dev</span></a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#about">About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#projects">Projects</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#skills">Skills</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#contact">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="profile-container">
+                <img src="mine.jpeg" alt="DUSHIME ALAIN Bruce" class="profile-image" id="profileImage">
+                <button class="change-photo-btn" id="changePhotoBtn" style="display: none;">
+                    <i class="fas fa-camera"></i>
+                </button>
+            </div>
+            <span class="hero-badge">Available for new projects</span>
+            <h1>DUSHIME ALAIN Bruce</h1>
+            <p>I create engaging, user-friendly websites and applications with cutting-edge technology. Let's bring your ideas to life!</p>
+            <div class="mt-4">
+                <a href="#projects" class="btn btn-primary me-2">
+                    <i class="fas fa-code me-1"></i> View My Work
+                </a>
+                <a href="#contact" class="btn btn-outline-primary">
+                    <i class="fas fa-paper-plane me-1"></i> Contact Me
+                </a>
+            </div>
+            
+            <!-- Social Icons -->
+            <div class="social-icons">
+                <a href="https://www.instagram.com/_a.lain_/" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/@BASSSHIFT-p4h" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">Get to know more about my background, skills, and what drives me</p>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I'm a passionate web developer with expertise in building modern, responsive web applications. I enjoy turning complex problems into simple, beautiful and intuitive solutions.</p>
+                    <p>When I'm not coding, you can find me contributing to open source projects, learning new technologies, or sharing my knowledge with the developer community.</p>
+                    <p>I'm currently working on several exciting projects including Fair Social, Sell Swift, and Yoola - all aimed at solving real-world problems through technology.</p>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="stat-item glass">
+                            <div class="stat-number">20+</div>
+                            <div class="stat-label">Projects Completed</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-item glass">
+                            <div class="stat-number">4+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-item glass">
+                            <div class="stat-number">18+</div>
+                            <div class="stat-label">Happy Clients</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <p class="section-subtitle">Here are some of the projects I've worked on recently</p>
+            
+            <div class="row" id="projectsContainer">
+                <!-- Projects will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Technologies</h2>
+            <p class="section-subtitle">The tools and technologies I use to bring ideas to life</p>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="skill-category glass">
+                        <h3><i class="fas fa-code"></i> Frontend Development</h3>
+                        <ul class="skill-list">
+                            <li>
+                                <div class="skill-name">
+                                    <i class="fab fa-html5"></i>
+                                    <span>HTML5</span>
+                                </div>
+                                <div class="skill-level">
+                                    <div class="skill-level-bar" style="width: 95%"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="skill-name">
+                                    <i class="fab fa-css3-alt"></i>
+                                    <span>CSS3</span>
+                                </div>
+                                <div class="skill-level">
+                                    <div class="skill-level-bar" style="width: 90%"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="skill-name">
+                                    <i class="fab fa-js-square"></i>
+                                    <span>JavaScript</span>
+                                </div>
+                                <div class="skill-level">
+                                    <div class="skill-level-bar" style="width: 85%"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="skill-name">
+                                    <i class="fab fa-react"></i>
+                                    <span>React.js</span>
+                                </div>
+                                <div class="skill-level">
+                                    <div class="skill-level-bar" style="width: 80%"></div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="skill-category glass">
+                        <h3><i class="fas fa-server"></i> Backend Development</h3>
+                        <ul class="skill-list">
+                            <li>
+                                <div class="skill-name">
+                                    <i class="fab fa-node-js"></i>
+                                    <span>Node.js</span>
+                                </div>
+                                <div class="skill-level">
+                                    <div class="skill-level-bar" style="width: 75%"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="skill-name">
+                                    <i class="fab fa-python"></i>
+                                    <span>Python</span>
+                                </div>
+                                <div class="skill-level">
+                                    <div class="skill-level-bar" style="width: 70%"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="skill-name">
+                                    <i class="fas fa-database"></i>
+                                    <span>MongoDB</span>
+                                </div>
+                                <div class="skill-level">
+                                    <div class="skill-level-bar" style="width: 80%"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="skill-name">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>Firebase</span>
+                                </div>
+                                <div class="skill-level">
+                                    <div class="skill-level-bar" style="width: 75%"></div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="skill-category glass">
+                        <h3><i class="fas fa-paint-brush"></i> Design & Tools</h3>
+                        <ul class="skill-list">
+                            <li>
+                                <div class="skill-name">
+                                    <i class="fab fa-figma"></i>
+                                    <span>Figma</span>
+                                </div>
+                                <div class="skill-level">
+                                    <div class="skill-level-bar" style="width: 85%"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="skill-name">
+                                    <i class="fas fa-cube"></i>
+                                    <span>Blender</span>
+                                </div>
+                                <div class="skill-level">
+                                    <div class="skill-level-bar" style="width: 65%"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="skill-name">
+                                    <i class="fab fa-git-alt"></i>
+                                    <span>Git</span>
+                                </div>
+                                <div class="skill-level">
+                                    <div class="skill-level-bar" style="width: 90%"></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="skill-name">
+                                    <i class="fas fa-terminal"></i>
+                                    <span>Linux</span>
+                                </div>
+                                <div class="skill-level">
+                                    <div class="skill-level-bar" style="width: 80%"></div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Have a project in mind or want to collaborate? Let's talk!</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item glass">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>alainbrucedushime@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                     <div class="contact-item glass">
+                        <div class="contact-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Telegram</h3>
+                            <p>+250 792 682 482</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item glass">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Location</h3>
+                            <p>Kigali, Rwanda</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item glass">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Availability</h3>
+                            <p>Available for freelance projects</p>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <div class="support-options">
+                    <a href="https://ko-fi.com/alainbrucedushime" target="_blank" class="support-card glass">
+                        <h3><i class="fas fa-coffee"></i> Buy me a Coffee</h3>
+                        <p>Support my work with a small donation. Every coffee helps me create more amazing projects!</p>
+                    </a>
+                    
+                    <a href="https://ko-fi.com/alainbrucedushime" target="_blank" class="support-card glass">
+                        <h3><i class="fas fa-briefcase"></i> Commissions or Services</h3>
+                        <p>Interested in working together? Check out my commission options and services I offer.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Brucedev<span>.com</span></div>
+            <p class="mb-4">Creating digital experiences that stand out</p>
+            
+            <div class="social-links">
+                <a href="https://x.com/AlainDushi33288" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.linkedin.com/in/alain-bruce-dushime-0538b4377/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/_a.lain_/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@BASSSHIFT-p4h" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                <a href="https://github.com/alain656" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Projects</h3>
+                    <ul id="footerProjects">
+                        <!-- Projects will be dynamically loaded here -->
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="https://github.com/alain656" target="_blank">GitHub</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 DUSHIME ALAIN Bruce. All rights reserved. | Brucedev.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div class="modal fade" id="adminLoginModal" tabindex="-1" aria-labelledby="adminLoginModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="adminLoginModalLabel">Admin Login</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="adminPassword" class="form-label">Enter Admin Password</label>
+                        <input type="password" class="form-control" id="adminPassword" placeholder="Password">
+                    </div>
+                    <div class="alert alert-danger mt-3" id="loginError" style="display: none;">
+                        Incorrect password. Please try again.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="loginBtn">Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Photo Modal -->
+    <div class="modal fade" id="changePhotoModal" tabindex="-1" aria-labelledby="changePhotoModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changePhotoModalLabel">Change Profile Picture</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="photoUrl" class="form-label">Enter Image URL</label>
+                        <input type="text" class="form-control" id="photoUrl" placeholder="https://example.com/your-image.jpg">
+                    </div>
+                    <div class="mb-3">
+                        <label for="photoUpload" class="form-label">Or Upload from Device</label>
+                        <input class="form-control" type="file" id="photoUpload" accept="image/*">
+                    </div>
+                    <div class="preview-container text-center mt-3">
+                        <p>Preview:</p>
+                        <img id="imagePreview" src="" alt="Preview" style="max-width: 200px; max-height: 200px; display: none;" class="rounded">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="savePhotoBtn">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Projects Modal -->
+    <div class="modal fade" id="manageProjectsModal" tabindex="-1" aria-labelledby="manageProjectsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="manageProjectsModalLabel">Manage Projects</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <button class="btn btn-primary mb-3" id="addProjectBtn">
+                            <i class="fas fa-plus me-2"></i>Add New Project
+                        </button>
+                    </div>
+                    <div id="projectsList">
+                        <!-- Projects will be listed here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Project Modal -->
+    <div class="modal fade" id="projectFormModal" tabindex="-1" aria-labelledby="projectFormModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="projectFormModalLabel">Add New Project</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="projectTitle" class="form-label">Project Title</label>
+                        <input type="text" class="form-control" id="projectTitle" placeholder="Enter project title">
+                    </div>
+                    <div class="mb-3">
+                        <label for="projectDescription" class="form-label">Project Description</label>
+                        <textarea class="form-control" id="projectDescription" rows="3" placeholder="Enter project description"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="projectImage" class="form-label">Project Image URL</label>
+                        <input type="text" class="form-control" id="projectImage" placeholder="https://example.com/project-image.jpg">
+                    </div>
+                    <div class="mb-3">
+                        <label for="projectLiveDemo" class="form-label">Live Demo URL</label>
+                        <input type="text" class="form-control" id="projectLiveDemo" placeholder="https://example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="projectGithub" class="form-label">GitHub URL (Optional)</label>
+                        <input type="text" class="form-control" id="projectGithub" placeholder="https://github.com/username/project">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Technologies Used</label>
+                        <div id="techTagsContainer">
+                            <!-- Tech tags will be added here -->
+                        </div>
+                        <div class="input-group mt-2">
+                            <input type="text" class="form-control" id="newTechTag" placeholder="Add a technology">
+                            <button class="btn btn-outline-secondary" type="button" id="addTechTag">Add</button>
+                        </div>
+                    </div>
+                    <div class="preview-container text-center mt-3">
+                        <p>Preview:</p>
+                        <img id="projectImagePreview" src="" alt="Preview" style="max-width: 200px; max-height: 200px; display: none;" class="rounded">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveProjectBtn">Save Project</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Custom cursor
+            const cursor = document.querySelector('.cursor');
+            const cursorFollower = document.querySelector('.cursor-follower');
+            let mouseX = 0, mouseY = 0;
+            let posX = 0, posY = 0;
+            
+            document.addEventListener('mousemove', function(e) {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                // Create trail effect
+                if (Math.random() > 0.7) {
+                    createTrail(e.clientX, e.clientY);
+                }
+                
+                // Parallax effect for elements
+                const parallaxElements = document.querySelectorAll('.parallax-element');
+                parallaxElements.forEach(el => {
+                    const speed = 0.01;
+                    const x = (window.innerWidth - e.pageX * speed);
+                    const y = (window.innerHeight - e.pageY * speed);
+                    
+                    el.style.transform = `translateX(${x}px) translateY(${y}px)`;
+                });
+            });
+            
+            function createTrail(x, y) {
+                const trail = document.createElement('div');
+                trail.className = 'trail';
+                trail.style.left = x + 'px';
+                trail.style.top = y + 'px';
+                document.body.appendChild(trail);
+                
+                setTimeout(() => {
+                    trail.style.opacity = '0';
+                    setTimeout(() => {
+                        document.body.removeChild(trail);
+                    }, 300);
+                }, 100);
+            }
+            
+            function animateCursor() {
+                posX += (mouseX - posX) / 9;
+                posY += (mouseY - posY) / 9;
+                
+                cursor.style.left = mouseX + 'px';
+                cursor.style.top = mouseY + 'px';
+                
+                cursorFollower.style.left = posX + 'px';
+                cursorFollower.style.top = posY + 'px';
+                
+                requestAnimationFrame(animateCursor);
+            }
+            
+            animateCursor();
+            
+            // Interactive cursor effects
+            const interactiveElements = document.querySelectorAll('a, button, .project-card, .skill-category, .stat-item, .contact-item, .support-card');
+            
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.style.transform = 'scale(1.5)';
+                    cursorFollower.style.transform = 'scale(1.5)';
+                });
+                
+                el.addEventListener('mouseleave', () => {
+                    cursor.style.transform = 'scale(1)';
+                    cursorFollower.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.getElementById('header');
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Brand logo click handler
+            const brandLogo = document.getElementById('brandLogo');
+            brandLogo.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // If we're in admin mode (any modal is open), close modals and return to home
+                const openModals = document.querySelectorAll('.modal.show');
+                if (openModals.length > 0) {
+                    // Close all open modals
+                    openModals.forEach(modal => {
+                        const modalInstance = bootstrap.Modal.getInstance(modal);
+                        if (modalInstance) {
+                            modalInstance.hide();
+                        }
+                    });
+                    
+                    // Scroll to top after a short delay to allow modal to close
+                    setTimeout(() => {
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    }, 300);
+                } else {
+                    // If no modals are open, just scroll to top
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+            
+            // Admin authentication
+            const adminPassword = "brucedev"; // Updated password
+            let isAdmin = false;
+            
+            const loginBtn = document.getElementById('loginBtn');
+            const adminPasswordInput = document.getElementById('adminPassword');
+            const loginError = document.getElementById('loginError');
+            const changePhotoBtn = document.getElementById('changePhotoBtn');
+            
+            loginBtn.addEventListener('click', function() {
+                if (adminPasswordInput.value === adminPassword) {
+                    isAdmin = true;
+                    changePhotoBtn.style.display = 'flex';
+                    localStorage.setItem('isAdmin', 'true');
+                    
+                    const adminModal = bootstrap.Modal.getInstance(document.getElementById('adminLoginModal'));
+                    adminModal.hide();
+                    
+                    alert('Admin access granted! You can now manage your profile and projects.');
+                } else {
+                    loginError.style.display = 'block';
+                    adminPasswordInput.value = '';
+                }
+            });
+            
+            // Check if already logged in
+            if (localStorage.getItem('isAdmin') === 'true') {
+                isAdmin = true;
+                changePhotoBtn.style.display = 'flex';
+            }
+            
+            // Change profile picture functionality
+            const profileImage = document.getElementById('profileImage');
+            const photoUrlInput = document.getElementById('photoUrl');
+            const photoUploadInput = document.getElementById('photoUpload');
+            const imagePreview = document.getElementById('imagePreview');
+            const savePhotoBtn = document.getElementById('savePhotoBtn');
+            
+            // Show change photo modal only if admin
+            changePhotoBtn.addEventListener('click', function() {
+                if (isAdmin) {
+                    const changePhotoModal = new bootstrap.Modal(document.getElementById('changePhotoModal'));
+                    changePhotoModal.show();
+                } else {
+                    alert('Admin access required to change profile picture.');
+                }
+            });
+            
+            // Update preview when URL changes
+            photoUrlInput.addEventListener('input', function() {
+                if (this.value) {
+                    imagePreview.src = this.value;
+                    imagePreview.style.display = 'block';
+                } else {
+                    imagePreview.style.display = 'none';
+                }
+            });
+            
+            // Handle file upload
+            photoUploadInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        imagePreview.src = e.target.result;
+                        imagePreview.style.display = 'block';
+                        photoUrlInput.value = ''; // Clear URL input
+                    }
+                    
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
+            
+            // Save the new photo
+            savePhotoBtn.addEventListener('click', function() {
+                if (imagePreview.src && imagePreview.style.display !== 'none') {
+                    profileImage.src = imagePreview.src;
+                    
+                    // Save to localStorage for persistence
+                    localStorage.setItem('profileImage', imagePreview.src);
+                    
+                    // Close modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('changePhotoModal'));
+                    modal.hide();
+                    
+                    // Show success message
+                    alert('Profile picture updated successfully!');
+                } else {
+                    alert('Please select an image first!');
+                }
+            });
+            
+            // Load saved profile image from localStorage on page load
+            const savedImage = localStorage.getItem('profileImage');
+            if (savedImage) {
+                profileImage.src = savedImage;
+            }
+            
+            // Add typing animation to hero text
+            const heroText = document.querySelector('.hero p');
+            const originalText = heroText.textContent;
+            heroText.textContent = '';
+            
+            let i = 0;
+            function typeWriter() {
+                if (i < originalText.length) {
+                    heroText.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 30);
+                }
+            }
+            
+            // Start typing animation after a short delay
+            setTimeout(typeWriter, 1000);
+            
+            // Project Management
+            let projects = JSON.parse(localStorage.getItem('projects')) || [
+                {
+                    id: 1,
+                    title: "Fair Social",
+                    description: "Fair Social is a community-driven web platform where everyone has a voice. Users can post their own quotes, share meaningful words, and discover inspiration from others. It's a space built on creativity, fairness, and positivity — because every thought deserves to be heard.",
+                    image: "https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80",
+                    liveDemo: "https://fair-social.web.app/",
+                    github: "#",
+                    technologies: ["React", "Firebase", "CSS3"]
+                },
+                {
+                    id: 2,
+                    title: "Yoola",
+                    description: "Yoola is a modern messaging web app built for seamless communication. It lets you chat in real time, share media, and connect instantly from any device — no downloads needed. Designed with privacy, speed, and simplicity in mind, Yoola makes conversations effortless and enjoyable.",
+                    image: "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
+                    liveDemo: "https://yoola-283fc.web.app/",
+                    github: "#",
+                    technologies: ["React", "Firebase", "Node.js"]
+                },
+                {
+                    id: 3,
+                    title: "Sell Swift",
+                    description: "Sell Swift is an all-in-one business management web app designed to help sellers take control of their sales, inventory, and performance. With an intuitive dashboard, real-time analytics, and easy product management, Sell Swift empowers business owners to work smarter, save time, and boost profits.",
+                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
+                    liveDemo: "https://alain656.github.io/sell-swift/",
+                    github: "#",
+                    technologies: ["JavaScript", "HTML5", "CSS3"]
+                }
+            ];
+            
+            let currentEditingProject = null;
+            let techTags = [];
+            
+            // Initialize projects
+            function initProjects() {
+                renderProjects();
+                updateFooterProjects();
+            }
+            
+            // Render projects to the page
+            function renderProjects() {
+                const projectsContainer = document.getElementById('projectsContainer');
+                projectsContainer.innerHTML = '';
+                
+                projects.forEach(project => {
+                    const projectCol = document.createElement('div');
+                    projectCol.className = 'col-lg-4 col-md-6 mb-4';
+                    
+                    projectCol.innerHTML = `
+                        <div class="project-card glass">
+                            <div class="project-image">
+                                <img src="${project.image}" alt="${project.title}">
+                                ${isAdmin ? `<button class="project-edit-btn" data-id="${project.id}">
+                                    <i class="fas fa-edit"></i>
+                                </button>` : ''}
+                            </div>
+                            <div class="project-info">
+                                <h3 class="project-title">${project.title}</h3>
+                                <p class="project-description">${project.description}</p>
+                                <div class="project-tech">
+                                    ${project.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                                </div>
+                                <div class="project-links">
+                                    <a href="${project.liveDemo}" class="project-link" target="_blank">
+                                        <i class="fas fa-external-link-alt"></i> Live Demo
+                                    </a>
+                                    <a href="${project.github}" class="project-link">
+                                        <i class="fab fa-github"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    projectsContainer.appendChild(projectCol);
+                });
+                
+                // Add event listeners to edit buttons
+                if (isAdmin) {
+                    document.querySelectorAll('.project-edit-btn').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            const projectId = parseInt(this.getAttribute('data-id'));
+                            editProject(projectId);
+                        });
+                    });
+                }
+            }
+            
+            // Update footer projects
+            function updateFooterProjects() {
+                const footerProjects = document.getElementById('footerProjects');
+                footerProjects.innerHTML = '';
+                
+                projects.forEach(project => {
+                    const listItem = document.createElement('li');
+                    listItem.innerHTML = `<a href="${project.liveDemo}" target="_blank">${project.title}</a>`;
+                    footerProjects.appendChild(listItem);
+                });
+            }
+            
+            // Edit project
+            function editProject(id) {
+                const project = projects.find(p => p.id === id);
+                if (!project) return;
+                
+                currentEditingProject = project;
+                
+                document.getElementById('projectTitle').value = project.title;
+                document.getElementById('projectDescription').value = project.description;
+                document.getElementById('projectImage').value = project.image;
+                document.getElementById('projectLiveDemo').value = project.liveDemo;
+                document.getElementById('projectGithub').value = project.github;
+                
+                techTags = [...project.technologies];
+                renderTechTags();
+                
+                document.getElementById('projectImagePreview').src = project.image;
+                document.getElementById('projectImagePreview').style.display = 'block';
+                
+                document.getElementById('projectFormModalLabel').textContent = 'Edit Project';
+                
+                const projectFormModal = new bootstrap.Modal(document.getElementById('projectFormModal'));
+                projectFormModal.show();
+            }
+            
+            // Add new project
+            function addNewProject() {
+                currentEditingProject = null;
+                
+                document.getElementById('projectTitle').value = '';
+                document.getElementById('projectDescription').value = '';
+                document.getElementById('projectImage').value = '';
+                document.getElementById('projectLiveDemo').value = '';
+                document.getElementById('projectGithub').value = '';
+                
+                techTags = [];
+                renderTechTags();
+                
+                document.getElementById('projectImagePreview').style.display = 'none';
+                
+                document.getElementById('projectFormModalLabel').textContent = 'Add New Project';
+                
+                const projectFormModal = new bootstrap.Modal(document.getElementById('projectFormModal'));
+                projectFormModal.show();
+            }
+            
+            // Render tech tags
+            function renderTechTags() {
+                const container = document.getElementById('techTagsContainer');
+                container.innerHTML = '';
+                
+                techTags.forEach((tag, index) => {
+                    const tagElement = document.createElement('span');
+                    tagElement.className = 'tech-tag me-2 mb-2';
+                    tagElement.innerHTML = `${tag} <i class="fas fa-times ms-1" data-index="${index}"></i>`;
+                    container.appendChild(tagElement);
+                });
+                
+                // Add event listeners to remove buttons
+                container.querySelectorAll('.fa-times').forEach(icon => {
+                    icon.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        techTags.splice(index, 1);
+                        renderTechTags();
+                    });
+                });
+            }
+            
+            // Save project
+            function saveProject() {
+                const title = document.getElementById('projectTitle').value;
+                const description = document.getElementById('projectDescription').value;
+                const image = document.getElementById('projectImage').value;
+                const liveDemo = document.getElementById('projectLiveDemo').value;
+                const github = document.getElementById('projectGithub').value;
+                
+                if (!title || !description || !image || !liveDemo) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                if (techTags.length === 0) {
+                    alert('Please add at least one technology');
+                    return;
+                }
+                
+                const projectData = {
+                    id: currentEditingProject ? currentEditingProject.id : Date.now(),
+                    title,
+                    description,
+                    image,
+                    liveDemo,
+                    github: github || '#',
+                    technologies: [...techTags]
+                };
+                
+                if (currentEditingProject) {
+                    // Update existing project
+                    const index = projects.findIndex(p => p.id === currentEditingProject.id);
+                    if (index !== -1) {
+                        projects[index] = projectData;
+                    }
+                } else {
+                    // Add new project
+                    projects.push(projectData);
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('projects', JSON.stringify(projects));
+                
+                // Update UI
+                renderProjects();
+                updateFooterProjects();
+                
+                // Close modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('projectFormModal'));
+                modal.hide();
+                
+                alert(`Project ${currentEditingProject ? 'updated' : 'added'} successfully!`);
+            }
+            
+            // Initialize project management
+            document.getElementById('addProjectBtn').addEventListener('click', addNewProject);
+            document.getElementById('addTechTag').addEventListener('click', function() {
+                const newTag = document.getElementById('newTechTag').value.trim();
+                if (newTag && !techTags.includes(newTag)) {
+                    techTags.push(newTag);
+                    renderTechTags();
+                    document.getElementById('newTechTag').value = '';
+                }
+            });
+            
+            document.getElementById('projectImage').addEventListener('input', function() {
+                if (this.value) {
+                    document.getElementById('projectImagePreview').src = this.value;
+                    document.getElementById('projectImagePreview').style.display = 'block';
+                } else {
+                    document.getElementById('projectImagePreview').style.display = 'none';
+                }
+            });
+            
+            document.getElementById('saveProjectBtn').addEventListener('click', saveProject);
+            
+            // Show manage projects modal
+            if (isAdmin) {
+                const manageProjectsBtn = document.createElement('button');
+                manageProjectsBtn.className = 'admin-btn';
+                manageProjectsBtn.style.bottom = '80px';
+                manageProjectsBtn.innerHTML = '<i class="fas fa-folder-open"></i>';
+                manageProjectsBtn.setAttribute('data-bs-toggle', 'modal');
+                manageProjectsBtn.setAttribute('data-bs-target', '#manageProjectsModal');
+                
+                document.querySelector('.admin-login').appendChild(manageProjectsBtn);
+                
+                // Initialize projects when manage modal is shown
+                document.getElementById('manageProjectsModal').addEventListener('show.bs.modal', function() {
+                    const projectsList = document.getElementById('projectsList');
+                    projectsList.innerHTML = '';
+                    
+                    projects.forEach(project => {
+                        const projectItem = document.createElement('div');
+                        projectItem.className = 'card mb-3 glass';
+                        projectItem.innerHTML = `
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="card-title">${project.title}</h5>
+                                        <p class="card-text">${project.description.substring(0, 100)}...</p>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-sm btn-primary me-2 edit-project-btn" data-id="${project.id}">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-danger delete-project-btn" data-id="${project.id}">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        projectsList.appendChild(projectItem);
+                    });
+                    
+                    // Add event listeners to edit and delete buttons
+                    document.querySelectorAll('.edit-project-btn').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            const projectId = parseInt(this.getAttribute('data-id'));
+                            const manageModal = bootstrap.Modal.getInstance(document.getElementById('manageProjectsModal'));
+                            manageModal.hide();
+                            editProject(projectId);
+                        });
+                    });
+                    
+                    document.querySelectorAll('.delete-project-btn').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            const projectId = parseInt(this.getAttribute('data-id'));
+                            if (confirm('Are you sure you want to delete this project?')) {
+                                projects = projects.filter(p => p.id !== projectId);
+                                localStorage.setItem('projects', JSON.stringify(projects));
+                                renderProjects();
+                                updateFooterProjects();
+                                
+                                const manageModal = bootstrap.Modal.getInstance(document.getElementById('manageProjectsModal'));
+                                manageModal.hide();
+                                
+                                alert('Project deleted successfully!');
+                            }
+                        });
+                    });
+                });
+            }
+            
+            // Initialize projects on page load
+            initProjects();
+        });
+    </script>
+</body>
+</html>
