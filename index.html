@@ -12,6 +12,12 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
     <style>
         :root {
             --primary: #2563eb;
@@ -1383,11 +1389,15 @@
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label for="adminPassword" class="form-label">Enter Admin Password</label>
+                        <label for="adminEmail" class="form-label">Admin Email</label>
+                        <input type="email" class="form-control" id="adminEmail" placeholder="admin@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="adminPassword" class="form-label">Admin Password</label>
                         <input type="password" class="form-control" id="adminPassword" placeholder="Password">
                     </div>
                     <div class="alert alert-danger mt-3" id="loginError" style="display: none;">
-                        Incorrect password. Please try again.
+                        Incorrect credentials. Please try again.
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -1509,6 +1519,21 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6t3i4PzqMkQKqQqQqQqQqQqQqQqQqQqQ",
+            authDomain: "brucedev-portfolio.firebaseapp.com",
+            projectId: "brucedev-portfolio",
+            storageBucket: "brucedev-portfolio.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef123456"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
         document.addEventListener('DOMContentLoaded', function() {
             // Custom cursor
             const cursor = document.querySelector('.cursor');
@@ -1642,24 +1667,40 @@
             });
             
             // Admin authentication
-            const adminPassword = "brucedev"; // Updated password
+            const adminEmail = "alainbrucedushime@gmail.com"; // Your email
+            const adminPassword = "brucedev"; // Your password
             let isAdmin = false;
             
             const loginBtn = document.getElementById('loginBtn');
+            const adminEmailInput = document.getElementById('adminEmail');
             const adminPasswordInput = document.getElementById('adminPassword');
             const loginError = document.getElementById('loginError');
             const changePhotoBtn = document.getElementById('changePhotoBtn');
             
             loginBtn.addEventListener('click', function() {
-                if (adminPasswordInput.value === adminPassword) {
-                    isAdmin = true;
-                    changePhotoBtn.style.display = 'flex';
-                    localStorage.setItem('isAdmin', 'true');
-                    
-                    const adminModal = bootstrap.Modal.getInstance(document.getElementById('adminLoginModal'));
-                    adminModal.hide();
-                    
-                    alert('Admin access granted! You can now manage your profile and projects.');
+                const email = adminEmailInput.value;
+                const password = adminPasswordInput.value;
+                
+                if (email === adminEmail && password === adminPassword) {
+                    // Sign in with Firebase
+                    auth.signInWithEmailAndPassword(email, password)
+                        .then((userCredential) => {
+                            isAdmin = true;
+                            changePhotoBtn.style.display = 'flex';
+                            
+                            // Add manage projects button
+                            addManageProjectsButton();
+                            
+                            const adminModal = bootstrap.Modal.getInstance(document.getElementById('adminLoginModal'));
+                            adminModal.hide();
+                            
+                            alert('Admin access granted! You can now manage your profile and projects.');
+                        })
+                        .catch((error) => {
+                            console.error("Authentication error:", error);
+                            loginError.style.display = 'block';
+                            adminPasswordInput.value = '';
+                        });
                 } else {
                     loginError.style.display = 'block';
                     adminPasswordInput.value = '';
@@ -1667,9 +1708,27 @@
             });
             
             // Check if already logged in
-            if (localStorage.getItem('isAdmin') === 'true') {
-                isAdmin = true;
-                changePhotoBtn.style.display = 'flex';
+            auth.onAuthStateChanged((user) => {
+                if (user && user.email === adminEmail) {
+                    isAdmin = true;
+                    changePhotoBtn.style.display = 'flex';
+                    addManageProjectsButton();
+                }
+            });
+            
+            // Add manage projects button for admin
+            function addManageProjectsButton() {
+                if (isAdmin && !document.getElementById('manageProjectsBtn')) {
+                    const manageProjectsBtn = document.createElement('button');
+                    manageProjectsBtn.id = 'manageProjectsBtn';
+                    manageProjectsBtn.className = 'admin-btn';
+                    manageProjectsBtn.style.bottom = '80px';
+                    manageProjectsBtn.innerHTML = '<i class="fas fa-folder-open"></i>';
+                    manageProjectsBtn.setAttribute('data-bs-toggle', 'modal');
+                    manageProjectsBtn.setAttribute('data-bs-target', '#manageProjectsModal');
+                    
+                    document.querySelector('.admin-login').appendChild(manageProjectsBtn);
+                }
             }
             
             // Change profile picture functionality
@@ -1717,27 +1776,37 @@
             // Save the new photo
             savePhotoBtn.addEventListener('click', function() {
                 if (imagePreview.src && imagePreview.style.display !== 'none') {
-                    profileImage.src = imagePreview.src;
-                    
-                    // Save to localStorage for persistence
-                    localStorage.setItem('profileImage', imagePreview.src);
-                    
-                    // Close modal
-                    const modal = bootstrap.Modal.getInstance(document.getElementById('changePhotoModal'));
-                    modal.hide();
-                    
-                    // Show success message
-                    alert('Profile picture updated successfully!');
+                    // Save to Firebase
+                    db.collection('portfolio').doc('profile').update({
+                        profileImage: imagePreview.src
+                    })
+                    .then(() => {
+                        // Close modal
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('changePhotoModal'));
+                        modal.hide();
+                        
+                        // Show success message
+                        alert('Profile picture updated successfully!');
+                    })
+                    .catch((error) => {
+                        console.error("Error updating profile image:", error);
+                        alert('Error updating profile picture. Please try again.');
+                    });
                 } else {
                     alert('Please select an image first!');
                 }
             });
             
-            // Load saved profile image from localStorage on page load
-            const savedImage = localStorage.getItem('profileImage');
-            if (savedImage) {
-                profileImage.src = savedImage;
-            }
+            // Load profile image from Firebase
+            db.collection('portfolio').doc('profile')
+                .onSnapshot((doc) => {
+                    if (doc.exists) {
+                        const data = doc.data();
+                        if (data.profileImage) {
+                            profileImage.src = data.profileImage;
+                        }
+                    }
+                });
             
             // Add typing animation to hero text
             const heroText = document.querySelector('.hero p');
@@ -1757,43 +1826,56 @@
             setTimeout(typeWriter, 1000);
             
             // Project Management
-            let projects = JSON.parse(localStorage.getItem('projects')) || [
-                {
-                    id: 1,
-                    title: "Fair Social",
-                    description: "Fair Social is a community-driven web platform where everyone has a voice. Users can post their own quotes, share meaningful words, and discover inspiration from others. It's a space built on creativity, fairness, and positivity — because every thought deserves to be heard.",
-                    image: "https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80",
-                    liveDemo: "https://fair-social.web.app/",
-                    github: "#",
-                    technologies: ["React", "Firebase", "CSS3"]
-                },
-                {
-                    id: 2,
-                    title: "Yoola",
-                    description: "Yoola is a modern messaging web app built for seamless communication. It lets you chat in real time, share media, and connect instantly from any device — no downloads needed. Designed with privacy, speed, and simplicity in mind, Yoola makes conversations effortless and enjoyable.",
-                    image: "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
-                    liveDemo: "https://yoola-283fc.web.app/",
-                    github: "#",
-                    technologies: ["React", "Firebase", "Node.js"]
-                },
-                {
-                    id: 3,
-                    title: "Sell Swift",
-                    description: "Sell Swift is an all-in-one business management web app designed to help sellers take control of their sales, inventory, and performance. With an intuitive dashboard, real-time analytics, and easy product management, Sell Swift empowers business owners to work smarter, save time, and boost profits.",
-                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
-                    liveDemo: "https://alain656.github.io/sell-swift/",
-                    github: "#",
-                    technologies: ["JavaScript", "HTML5", "CSS3"]
-                }
-            ];
-            
+            let projects = [];
             let currentEditingProject = null;
             let techTags = [];
             
-            // Initialize projects
+            // Initialize projects from Firebase
             function initProjects() {
-                renderProjects();
-                updateFooterProjects();
+                // Listen for real-time updates
+                db.collection('portfolio').doc('projects')
+                    .onSnapshot((doc) => {
+                        if (doc.exists) {
+                            projects = doc.data().projects || [];
+                            renderProjects();
+                            updateFooterProjects();
+                        } else {
+                            // Initialize with default projects if none exist
+                            const defaultProjects = [
+                                {
+                                    id: 1,
+                                    title: "Fair Social",
+                                    description: "Fair Social is a community-driven web platform where everyone has a voice. Users can post their own quotes, share meaningful words, and discover inspiration from others. It's a space built on creativity, fairness, and positivity — because every thought deserves to be heard.",
+                                    image: "https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80",
+                                    liveDemo: "https://fair-social.web.app/",
+                                    github: "#",
+                                    technologies: ["React", "Firebase", "CSS3"]
+                                },
+                                {
+                                    id: 2,
+                                    title: "Yoola",
+                                    description: "Yoola is a modern messaging web app built for seamless communication. It lets you chat in real time, share media, and connect instantly from any device — no downloads needed. Designed with privacy, speed, and simplicity in mind, Yoola makes conversations effortless and enjoyable.",
+                                    image: "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
+                                    liveDemo: "https://yoola-283fc.web.app/",
+                                    github: "#",
+                                    technologies: ["React", "Firebase", "Node.js"]
+                                },
+                                {
+                                    id: 3,
+                                    title: "Sell Swift",
+                                    description: "Sell Swift is an all-in-one business management web app designed to help sellers take control of their sales, inventory, and performance. With an intuitive dashboard, real-time analytics, and easy product management, Sell Swift empowers business owners to work smarter, save time, and boost profits.",
+                                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
+                                    liveDemo: "https://alain656.github.io/sell-swift/",
+                                    github: "#",
+                                    technologies: ["JavaScript", "HTML5", "CSS3"]
+                                }
+                            ];
+                            
+                            db.collection('portfolio').doc('projects').set({
+                                projects: defaultProjects
+                            });
+                        }
+                    });
             }
             
             // Render projects to the page
@@ -1953,29 +2035,33 @@
                     technologies: [...techTags]
                 };
                 
+                let updatedProjects;
+                
                 if (currentEditingProject) {
                     // Update existing project
-                    const index = projects.findIndex(p => p.id === currentEditingProject.id);
-                    if (index !== -1) {
-                        projects[index] = projectData;
-                    }
+                    updatedProjects = projects.map(p => 
+                        p.id === currentEditingProject.id ? projectData : p
+                    );
                 } else {
                     // Add new project
-                    projects.push(projectData);
+                    updatedProjects = [...projects, projectData];
                 }
                 
-                // Save to localStorage
-                localStorage.setItem('projects', JSON.stringify(projects));
-                
-                // Update UI
-                renderProjects();
-                updateFooterProjects();
-                
-                // Close modal
-                const modal = bootstrap.Modal.getInstance(document.getElementById('projectFormModal'));
-                modal.hide();
-                
-                alert(`Project ${currentEditingProject ? 'updated' : 'added'} successfully!`);
+                // Save to Firebase
+                db.collection('portfolio').doc('projects').update({
+                    projects: updatedProjects
+                })
+                .then(() => {
+                    // Close modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('projectFormModal'));
+                    modal.hide();
+                    
+                    alert(`Project ${currentEditingProject ? 'updated' : 'added'} successfully!`);
+                })
+                .catch((error) => {
+                    console.error("Error saving project:", error);
+                    alert('Error saving project. Please try again.');
+                });
             }
             
             // Initialize project management
@@ -2001,73 +2087,68 @@
             document.getElementById('saveProjectBtn').addEventListener('click', saveProject);
             
             // Show manage projects modal
-            if (isAdmin) {
-                const manageProjectsBtn = document.createElement('button');
-                manageProjectsBtn.className = 'admin-btn';
-                manageProjectsBtn.style.bottom = '80px';
-                manageProjectsBtn.innerHTML = '<i class="fas fa-folder-open"></i>';
-                manageProjectsBtn.setAttribute('data-bs-toggle', 'modal');
-                manageProjectsBtn.setAttribute('data-bs-target', '#manageProjectsModal');
+            document.getElementById('manageProjectsModal').addEventListener('show.bs.modal', function() {
+                const projectsList = document.getElementById('projectsList');
+                projectsList.innerHTML = '';
                 
-                document.querySelector('.admin-login').appendChild(manageProjectsBtn);
-                
-                // Initialize projects when manage modal is shown
-                document.getElementById('manageProjectsModal').addEventListener('show.bs.modal', function() {
-                    const projectsList = document.getElementById('projectsList');
-                    projectsList.innerHTML = '';
-                    
-                    projects.forEach(project => {
-                        const projectItem = document.createElement('div');
-                        projectItem.className = 'card mb-3 glass';
-                        projectItem.innerHTML = `
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <h5 class="card-title">${project.title}</h5>
-                                        <p class="card-text">${project.description.substring(0, 100)}...</p>
-                                    </div>
-                                    <div>
-                                        <button class="btn btn-sm btn-primary me-2 edit-project-btn" data-id="${project.id}">
-                                            <i class="fas fa-edit"></i>
-                                        </button>
-                                        <button class="btn btn-sm btn-danger delete-project-btn" data-id="${project.id}">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
-                                    </div>
+                projects.forEach(project => {
+                    const projectItem = document.createElement('div');
+                    projectItem.className = 'card mb-3 glass';
+                    projectItem.innerHTML = `
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h5 class="card-title">${project.title}</h5>
+                                    <p class="card-text">${project.description.substring(0, 100)}...</p>
+                                </div>
+                                <div>
+                                    <button class="btn btn-sm btn-primary me-2 edit-project-btn" data-id="${project.id}">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-danger delete-project-btn" data-id="${project.id}">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
                                 </div>
                             </div>
-                        `;
-                        projectsList.appendChild(projectItem);
+                        </div>
+                    `;
+                    projectsList.appendChild(projectItem);
+                });
+                
+                // Add event listeners to edit and delete buttons
+                document.querySelectorAll('.edit-project-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const projectId = parseInt(this.getAttribute('data-id'));
+                        const manageModal = bootstrap.Modal.getInstance(document.getElementById('manageProjectsModal'));
+                        manageModal.hide();
+                        editProject(projectId);
                     });
-                    
-                    // Add event listeners to edit and delete buttons
-                    document.querySelectorAll('.edit-project-btn').forEach(btn => {
-                        btn.addEventListener('click', function() {
-                            const projectId = parseInt(this.getAttribute('data-id'));
-                            const manageModal = bootstrap.Modal.getInstance(document.getElementById('manageProjectsModal'));
-                            manageModal.hide();
-                            editProject(projectId);
-                        });
-                    });
-                    
-                    document.querySelectorAll('.delete-project-btn').forEach(btn => {
-                        btn.addEventListener('click', function() {
-                            const projectId = parseInt(this.getAttribute('data-id'));
-                            if (confirm('Are you sure you want to delete this project?')) {
-                                projects = projects.filter(p => p.id !== projectId);
-                                localStorage.setItem('projects', JSON.stringify(projects));
-                                renderProjects();
-                                updateFooterProjects();
-                                
+                });
+                
+                document.querySelectorAll('.delete-project-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const projectId = parseInt(this.getAttribute('data-id'));
+                        if (confirm('Are you sure you want to delete this project?')) {
+                            const updatedProjects = projects.filter(p => p.id !== projectId);
+                            
+                            // Update Firebase
+                            db.collection('portfolio').doc('projects').update({
+                                projects: updatedProjects
+                            })
+                            .then(() => {
                                 const manageModal = bootstrap.Modal.getInstance(document.getElementById('manageProjectsModal'));
                                 manageModal.hide();
                                 
                                 alert('Project deleted successfully!');
-                            }
-                        });
+                            })
+                            .catch((error) => {
+                                console.error("Error deleting project:", error);
+                                alert('Error deleting project. Please try again.');
+                            });
+                        }
                     });
                 });
-            }
+            });
             
             // Initialize projects on page load
             initProjects();
